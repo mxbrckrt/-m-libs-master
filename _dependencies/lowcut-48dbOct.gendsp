@@ -1,0 +1,179 @@
+{
+	"patcher" : 	{
+		"fileversion" : 1,
+		"appversion" : 		{
+			"major" : 8,
+			"minor" : 1,
+			"revision" : 1,
+			"architecture" : "x64",
+			"modernui" : 1
+		}
+,
+		"classnamespace" : "dsp.gen",
+		"rect" : [ 243.0, 167.0, 1013.0, 540.0 ],
+		"bglocked" : 0,
+		"openinpresentation" : 0,
+		"default_fontsize" : 12.0,
+		"default_fontface" : 0,
+		"default_fontname" : "Arial",
+		"gridonopen" : 1,
+		"gridsize" : [ 8.0, 8.0 ],
+		"gridsnaponopen" : 1,
+		"objectsnaponopen" : 1,
+		"statusbarvisible" : 2,
+		"toolbarvisible" : 1,
+		"lefttoolbarpinned" : 0,
+		"toptoolbarpinned" : 0,
+		"righttoolbarpinned" : 0,
+		"bottomtoolbarpinned" : 0,
+		"toolbars_unpinned_last_save" : 0,
+		"tallnewobj" : 0,
+		"boxanimatetime" : 20,
+		"enablehscroll" : 1,
+		"enablevscroll" : 1,
+		"devicewidth" : 0.0,
+		"description" : "",
+		"digest" : "",
+		"tags" : "",
+		"style" : "",
+		"subpatcher_template" : "Max Audio Effect_template",
+		"boxes" : [ 			{
+				"box" : 				{
+					"code" : "History history_1(0);\nHistory history_2(0);\nHistory history_3(0);\nHistory history_4(0);\nmin_5 = max(in2, 0);\nmin_6 = max(in3, 0.000001);\nomega = ((min_5 * twopi)) / samplerate;\nsn = sin(omega);\ncs = cos(omega);\nalpha = ((sn * 0.5)) / min_6;\nb0 = 1 / ((1 + alpha));\na2 = ((((1 + cs)) * 0.5)) * b0;\na1 = (-(1 + cs)) * b0;\nb1 = ((-2 * cs)) * b0;\nb2 = ((1 - alpha)) * b0;\nexpr_7 = a2;\nexpr_8 = a1;\nexpr_9 = a2;\nexpr_10 = b1;\nexpr_11 = b2;\nmul_12 = history_2 * expr_9;\nmul_13 = history_3 * expr_8;\nmul_14 = in1 * expr_7;\nmul_15 = history_4 * expr_10;\nmul_16 = history_1 * expr_11;\nsub_17 = ((((mul_14 + mul_13)) + mul_12)) - ((mul_16 + mul_15));\ngen_18 = sub_17;\nhistory_1_next_19 = fixdenorm(history_4);\nhistory_2_next_20 = fixdenorm(history_3);\nhistory_3_next_21 = fixdenorm(in1);\nhistory_4_next_22 = fixdenorm(sub_17);\nout1 = gen_18;\nhistory_1 = history_1_next_19;\nhistory_2 = history_2_next_20;\nhistory_3 = history_3_next_21;\nhistory_4 = history_4_next_22;",
+					"fontface" : 0,
+					"fontname" : "Menlo",
+					"fontsize" : 12.0,
+					"id" : "obj-1",
+					"maxclass" : "codebox",
+					"numinlets" : 3,
+					"numoutlets" : 1,
+					"outlettype" : [ "" ],
+					"patching_rect" : [ 23.0, 237.0, 607.0, 207.0 ]
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"fontname" : "Arial",
+					"id" : "obj-13",
+					"maxclass" : "newobj",
+					"numinlets" : 0,
+					"numoutlets" : 1,
+					"outlettype" : [ "" ],
+					"patching_rect" : [ 611.0, 31.0, 255.0, 22.0 ],
+					"text" : "in 3 @comment Q @default 1 @min 0.000001"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"fontname" : "Arial",
+					"id" : "obj-10",
+					"maxclass" : "newobj",
+					"numinlets" : 0,
+					"numoutlets" : 1,
+					"outlettype" : [ "" ],
+					"patching_rect" : [ 317.0, 31.0, 262.0, 22.0 ],
+					"text" : "in 2 @comment frequency @default 20 @min 1"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"fontname" : "Arial",
+					"fontsize" : 11.0,
+					"id" : "obj-9",
+					"maxclass" : "newobj",
+					"numinlets" : 0,
+					"numoutlets" : 1,
+					"outlettype" : [ "" ],
+					"patching_rect" : [ 23.0, 31.0, 152.0, 21.0 ],
+					"text" : "in 1 @comment \"input signal\""
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"code" : "History history_1(0);\nHistory history_2(0);\nHistory history_3(0);\nHistory history_4(0);\nmin_5 = max(in2, 0);\nmin_6 = max(in3, 0.000001);\nomega = ((min_5 * twopi)) / samplerate;\nsn = sin(omega);\ncs = cos(omega);\nalpha = ((sn * 0.5)) / min_6;\nb0 = 1 / ((1 + alpha));\na2 = ((((1 + cs)) * 0.5)) * b0;\na1 = (-(1 + cs)) * b0;\nb1 = ((-2 * cs)) * b0;\nb2 = ((1 - alpha)) * b0;\nexpr_7 = a2;\nexpr_8 = a1;\nexpr_9 = a2;\nexpr_10 = b1;\nexpr_11 = b2;\nmul_12 = history_2 * expr_9;\nmul_13 = history_3 * expr_8;\nmul_14 = in1 * expr_7;\nmul_15 = history_4 * expr_10;\nmul_16 = history_1 * expr_11;\nsub_17 = ((((mul_14 + mul_13)) + mul_12)) - ((mul_16 + mul_15));\ngen_18 = sub_17;\nhistory_1_next_19 = fixdenorm(history_4);\nhistory_2_next_20 = fixdenorm(history_3);\nhistory_3_next_21 = fixdenorm(in1);\nhistory_4_next_22 = fixdenorm(sub_17);\nout1 = gen_18;\nhistory_1 = history_1_next_19;\nhistory_2 = history_2_next_20;\nhistory_3 = history_3_next_21;\nhistory_4 = history_4_next_22;",
+					"fontface" : 0,
+					"fontname" : "Menlo",
+					"fontsize" : 12.0,
+					"id" : "obj-5",
+					"maxclass" : "codebox",
+					"numinlets" : 3,
+					"numoutlets" : 1,
+					"outlettype" : [ "" ],
+					"patching_rect" : [ 23.0, 63.0, 607.0, 168.0 ]
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"fontname" : "Arial",
+					"id" : "obj-4",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 23.0, 459.0, 35.0, 22.0 ],
+					"text" : "out 1"
+				}
+
+			}
+ ],
+		"lines" : [ 			{
+				"patchline" : 				{
+					"destination" : [ "obj-4", 0 ],
+					"source" : [ "obj-1", 0 ]
+				}
+
+			}
+, 			{
+				"patchline" : 				{
+					"destination" : [ "obj-1", 1 ],
+					"order" : 0,
+					"source" : [ "obj-10", 0 ]
+				}
+
+			}
+, 			{
+				"patchline" : 				{
+					"destination" : [ "obj-5", 1 ],
+					"order" : 1,
+					"source" : [ "obj-10", 0 ]
+				}
+
+			}
+, 			{
+				"patchline" : 				{
+					"destination" : [ "obj-1", 2 ],
+					"order" : 0,
+					"source" : [ "obj-13", 0 ]
+				}
+
+			}
+, 			{
+				"patchline" : 				{
+					"destination" : [ "obj-5", 2 ],
+					"order" : 1,
+					"source" : [ "obj-13", 0 ]
+				}
+
+			}
+, 			{
+				"patchline" : 				{
+					"destination" : [ "obj-1", 0 ],
+					"source" : [ "obj-5", 0 ]
+				}
+
+			}
+, 			{
+				"patchline" : 				{
+					"destination" : [ "obj-5", 0 ],
+					"source" : [ "obj-9", 0 ]
+				}
+
+			}
+ ]
+	}
+
+}
