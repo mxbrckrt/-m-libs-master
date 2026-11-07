@@ -4,7 +4,7 @@
         "appversion": {
             "major": 9,
             "minor": 1,
-            "revision": 0,
+            "revision": 4,
             "architecture": "x64",
             "modernui": 1
         },
@@ -130,7 +130,7 @@
                     "numinlets": 1,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 37.0, 266.0, 137.0, 22.0 ],
+                    "patching_rect": [ 37.0, 266.0, 138.0, 22.0 ],
                     "text": "prepend #1"
                 }
             },
@@ -321,8 +321,6 @@
                 }
             }
         ],
-        "patchlinecolor": [ 0.0, 0.0, 0.0, 1.0 ],
-        "bgcolor": [ 0.184313725490196, 0.180392156862745, 0.180392156862745, 1.0 ],
         "bgfillcolor_type": "color",
         "bgfillcolor_color1": [ 0.2, 0.2, 0.2, 0.98 ],
         "bgfillcolor_color2": [ 0.2, 0.2, 0.2, 1.0 ],
